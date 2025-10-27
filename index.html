@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今週のビジネスクイズ - 2025年10月27日版</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Lucide Iconsの代替として、シンプルなSVGアイコンを使用
+        const ChevronRight = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        );
+
+        const CheckCircle = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+        );
+
+        const XCircle = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+        );
+
+        const RotateCcw = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+        );
+
+        const Trophy = () => (
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+        );
+
+        const BusinessQuizApp = () => {
+            const [currentQuestion, setCurrentQuestion] = useState(0);
+            const [selectedAnswer, setSelectedAnswer] = useState(null);
+            const [showResult, setShowResult] = useState(false);
+            const [score, setScore] = useState(0);
+            const [quizCompleted, setQuizCompleted] = useState(false);
+            const [shuffledQuestions, setShuffledQuestions] = useState([]);
+
+            const questions = [
+                {
+                    id: 1,
+                    category: "地政学",
+                    question: "2025年10月、2023年10月から続いていた中東紛争において重要な動きがあった。トランプ米大統領が提示した和平計画をもとに、10月10日に停戦が発効したのはどの地域か?",
+                    options: [
+                        "レバノンとイスラエル",
+                        "ガザとイスラエル",
+                        "シリアとイスラエル",
+                        "イランとイスラエル"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "2023年10月7日にハマスによるイスラエル攻撃から始まったガザ紛争は、2年以上続いたが、2025年10月10日にトランプ大統領が提示した和平案の「第1段階」に基づき停戦が発効した。この合意により、ハマスは人質全員を解放し、イスラエルはパレスチナ人囚人約2000人を引き渡すことになった。ガザの保健当局によると、紛争で6万7000人以上のパレスチナ人が死亡したとされる。"
+                },
+                {
+                    id: 2,
+                    category: "財務諸表の読み方",
+                    question: "企業の収益性を評価する指標として、ROE(自己資本利益率)がある。2025年3月期決算説明会でトヨタ自動車が掲げたROEの目安として、最も近いのはどれか?",
+                    options: [
+                        "10%",
+                        "20%",
+                        "30%",
+                        "40%"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "トヨタ自動車は2025年3月期決算説明会において、企業の収益性や経営の効率性を評価する重要指標であるROE(自己資本利益率 = 当期純利益÷自己資本×100)について、20%を目安とすることを明らかにした。ROEは企業が株主から預かった資本をどれだけ効率的に活用して利益を生み出しているかを示す指標で、一般的に10%以上が優良企業の目安とされる。"
+                },
+                {
+                    id: 3,
+                    category: "金融・経済",
+                    question: "2025年10月21日の報道によると、日本銀行は10月29-30日に開催される金融政策決定会合において、政策金利をどうする見通しと伝えられたか?",
+                    options: [
+                        "0.25%引き上げる",
+                        "現状維持(据え置き)",
+                        "0.25%引き下げる",
+                        "マイナス金利政策に戻す"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "ブルームバーグの2025年10月21日の報道によると、日銀は10月29-30日の金融政策決定会合で、米国の関税政策が日本経済に与える影響を見極める必要があるため、政策金利(現行0.5%)を据え置く見通しとなった。日銀は2025年1月に政策金利を0.25%から0.5%に引き上げており、17年ぶりの高水準となっていた。"
+                },
+                {
+                    id: 4,
+                    category: "AIなどテクノロジー",
+                    question: "2025年10月、OpenAIの元共同創設者で著名なAI研究者のアンドレイ・カーパシー氏が、AGI(汎用人工知能)の実現時期について見解を示した。彼の予測として正しいのはどれか?",
+                    options: [
+                        "2026年までに実現する",
+                        "約5年後(2030年頃)に実現する",
+                        "まだ10年程度(2035年頃まで)かかる",
+                        "50年以上先になる"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "OpenAIの元共同創設者で著名なAI研究者のアンドレイ・カーパシー氏は、2025年10月のインタビューで、AGI(汎用人工知能)の実現には「まだ10年程度かかる」との見解を示した。現状のAIエージェントはうまく機能しないことも多く、真に機能するAIエージェントの実現には幅広い分野での膨大な作業が必要だと指摘している。"
+                }
+            ];
+
+            const shuffleOptions = (question) => {
+                const options = [...question.options];
+                const correctAnswer = question.correctAnswer;
+                const correctOption = options[correctAnswer];
+                
+                for (let i = options.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [options[i], options[j]] = [options[j], options[i]];
+                }
+                
+                const newCorrectAnswer = options.indexOf(correctOption);
+                
+                return {
+                    ...question,
+                    options,
+                    correctAnswer: newCorrectAnswer
+                };
+            };
+
+            useEffect(() => {
+                const shuffled = questions.map(q => shuffleOptions(q));
+                setShuffledQuestions(shuffled);
+            }, []);
+
+            const handleAnswerClick = (index) => {
+                if (showResult) return;
+                setSelectedAnswer(index);
+            };
+
+            const handleSubmit = () => {
+                if (selectedAnswer === null) return;
+                
+                setShowResult(true);
+                if (selectedAnswer === shuffledQuestions[currentQuestion].correctAnswer) {
+                    setScore(score + 25);
+                }
+            };
+
+            const handleNext = () => {
+                if (currentQuestion < shuffledQuestions.length - 1) {
+                    setCurrentQuestion(currentQuestion + 1);
+                    setSelectedAnswer(null);
+                    setShowResult(false);
+                } else {
+                    setQuizCompleted(true);
+                }
+            };
+
+            const handleRestart = () => {
+                setCurrentQuestion(0);
+                setSelectedAnswer(null);
+                setShowResult(false);
+                setScore(0);
+                setQuizCompleted(false);
+                const shuffled = questions.map(q => shuffleOptions(q));
+                setShuffledQuestions(shuffled);
+            };
+
+            if (shuffledQuestions.length === 0) {
+                return (
+                    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+                        <div className="text-xl">読み込み中...</div>
+                    </div>
+                );
+            }
+
+            if (quizCompleted) {
+                const percentage = (score / 100) * 100;
+                let message = "";
+                let color = "";
+                
+                if (percentage >= 80) {
+                    message = "素晴らしい！";
+                    color = "text-green-600";
+                } else if (percentage >= 60) {
+                    message = "良くできました！";
+                    color = "text-blue-600";
+                } else if (percentage >= 40) {
+                    message = "もう少し！";
+                    color = "text-yellow-600";
+                } else {
+                    message = "復習しましょう";
+                    color = "text-red-600";
+                }
+
+                return (
+                    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+                        <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full">
+                            <div className="text-center">
+                                <div className="flex justify-center mb-4 text-yellow-500">
+                                    <Trophy />
+                                </div>
+                                <h2 className="text-3xl font-bold text-gray-800 mb-4">クイズ完了！</h2>
+                                <div className={`text-6xl font-bold mb-4 ${color}`}>
+                                    {score}点
+                                </div>
+                                <p className="text-xl text-gray-600 mb-8">{message}</p>
+                                
+                                <div className="bg-gray-50 rounded-lg p-6 mb-6">
+                                    <h3 className="font-bold text-lg mb-4 text-gray-700">結果詳細</h3>
+                                    <div className="space-y-2 text-left">
+                                        <div className="flex justify-between">
+                                            <span className="text-gray-600">正解数:</span>
+                                            <span className="font-semibold">{score / 25} / 4問</span>
+                                        </div>
+                                        <div className="flex justify-between">
+                                            <span className="text-gray-600">正答率:</span>
+                                            <span className="font-semibold">{percentage}%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button
+                                    onClick={handleRestart}
+                                    className="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors inline-flex items-center gap-2"
+                                >
+                                    <RotateCcw />
+                                    もう一度挑戦する
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const question = shuffledQuestions[currentQuestion];
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+                    <div className="max-w-4xl mx-auto py-8">
+                        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                            <h1 className="text-3xl font-bold text-gray-800 mb-2 text-center">
+                                📚 今週のビジネスクイズ
+                            </h1>
+                            <p className="text-gray-600 text-center">2025年10月27日版</p>
+                            <div className="mt-4 flex justify-between items-center">
+                                <div className="text-sm text-gray-600">
+                                    問題 {currentQuestion + 1} / {shuffledQuestions.length}
+                                </div>
+                                <div className="text-sm font-semibold text-indigo-600">
+                                    現在のスコア: {score}点
+                                </div>
+                            </div>
+                            <div className="mt-2 bg-gray-200 rounded-full h-2">
+                                <div 
+                                    className="bg-indigo-600 h-2 rounded-full transition-all duration-300"
+                                    style={{ width: `${((currentQuestion + 1) / shuffledQuestions.length) * 100}%` }}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-2xl shadow-lg p-8">
+                            <div className="mb-6">
+                                <span className="inline-block bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full text-sm font-semibold mb-4">
+                                    {question.category}
+                                </span>
+                                <h2 className="text-xl font-bold text-gray-800 leading-relaxed">
+                                    {question.question}
+                                </h2>
+                            </div>
+
+                            <div className="space-y-3 mb-6">
+                                {question.options.map((option, index) => {
+                                    const isSelected = selectedAnswer === index;
+                                    const isCorrect = index === question.correctAnswer;
+                                    const showCorrectAnswer = showResult && isCorrect;
+                                    const showWrongAnswer = showResult && isSelected && !isCorrect;
+
+                                    let className = "w-full text-left p-4 rounded-lg border-2 transition-all cursor-pointer ";
+                                    
+                                    if (showCorrectAnswer) {
+                                        className += "bg-green-50 border-green-500 ";
+                                    } else if (showWrongAnswer) {
+                                        className += "bg-red-50 border-red-500 ";
+                                    } else if (isSelected) {
+                                        className += "bg-indigo-50 border-indigo-500 ";
+                                    } else {
+                                        className += "bg-white border-gray-300 hover:border-indigo-300 hover:bg-indigo-50 ";
+                                    }
+
+                                    if (showResult) {
+                                        className += "cursor-default ";
+                                    }
+
+                                    return (
+                                        <button
+                                            key={index}
+                                            onClick={() => handleAnswerClick(index)}
+                                            disabled={showResult}
+                                            className={className}
+                                        >
+                                            <div className="flex items-center justify-between">
+                                                <span className="flex items-center gap-3">
+                                                    <span className="font-semibold text-gray-700">
+                                                        {index + 1}.
+                                                    </span>
+                                                    <span className="text-gray-800">{option}</span>
+                                                </span>
+                                                {showCorrectAnswer && <span className="text-green-500"><CheckCircle /></span>}
+                                                {showWrongAnswer && <span className="text-red-500"><XCircle /></span>}
+                                            </div>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            {showResult && (
+                                <div className="mb-6 p-6 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+                                    <h3 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
+                                        <CheckCircle />
+                                        解説
+                                    </h3>
+                                    <p className="text-gray-700 leading-relaxed">{question.explanation}</p>
+                                </div>
+                            )}
+
+                            <div className="flex gap-3">
+                                {!showResult ? (
+                                    <button
+                                        onClick={handleSubmit}
+                                        disabled={selectedAnswer === null}
+                                        className={`flex-1 py-3 rounded-lg font-semibold transition-colors ${
+                                            selectedAnswer === null
+                                                ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                                : 'bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer'
+                                        }`}
+                                    >
+                                        解答する
+                                    </button>
+                                ) : (
+                                    <button
+                                        onClick={handleNext}
+                                        className="flex-1 bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                                    >
+                                        {currentQuestion < shuffledQuestions.length - 1 ? '次の問題へ' : '結果を見る'}
+                                        <ChevronRight />
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<BusinessQuizApp />);
+    </script>
+</body>
+</html>
